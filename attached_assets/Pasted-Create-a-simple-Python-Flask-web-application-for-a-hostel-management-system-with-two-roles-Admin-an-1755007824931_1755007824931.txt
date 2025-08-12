@@ -1,0 +1,65 @@
+Create a simple Python Flask web application for a hostel management system with two roles: Admin and User.
+
+Requirements:
+1. Authentication:
+   - User signup (name, email, password, room number, room type).
+   - User login.
+   - Admin login (hardcoded credentials: username=admin, password=admin123).
+   - Logout route for both roles.
+
+2. User Dashboards:
+   - Admin dashboard:
+        - View a list of all registered users and their room details.
+        - Add a new user (username, email, password, room number, room type).
+        - Edit existing user details.
+        - Delete a user.
+        - These actions must be accessible only to the admin.
+   - User dashboard:
+        - View only their own booking details (no access to other users’ data).
+
+3. Database:
+   - Use SQLite so it works without extra setup.
+   - On first run, insert dummy data:
+        - 3 example users with assigned rooms.
+        - 2-3 room types.
+        - Admin account (username=admin, password=admin123).
+
+4. UI/Design:
+   - Keep it simple with Bootstrap for styling.
+   - Separate HTML templates for:
+        - Signup
+        - Login
+        - Admin dashboard
+        - Add/Edit user forms
+        - User dashboard
+
+5. Routes:
+   - /signup (user registration — anyone can register unless admin disables)
+   - /login (common login page for both roles; redirect to correct dashboard)
+   - /admin (admin dashboard with full user management)
+   - /admin/add_user (form for admin to create new user)
+   - /admin/edit_user/<id> (form for admin to edit user details)
+   - /admin/delete_user/<id> (delete user by ID)
+   - /user (user dashboard)
+   - /logout (log out)
+
+6. Deployment:
+   - Include a requirements.txt with all dependencies.
+   - The app must run locally with:
+         flask run
+   - The app must be deployable to Render with:
+         gunicorn app:app --bind 0.0.0.0:$PORT
+     (where app.py is the main file).
+
+7. Extra:
+   - Keep code clean and easy to modify.
+   - Include a README.md with setup instructions.
+   - Store passwords in hashed form using werkzeug.security for security.
+
+Output:
+- app.py (Flask main file)
+- templates/ folder (HTML templates)
+- static/ folder (Bootstrap CSS or custom styles)
+- requirements.txt
+- README.md
+- SQLite database file or init script
